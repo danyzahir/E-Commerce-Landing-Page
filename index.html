@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmart Grocery - Premium Organic E-Commerce</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            400: '#fab526',
+                            500: '#e59e10',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-neutral-50 min-h-screen flex flex-col">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-amber-400 text-slate-900 text-xs font-semibold py-2 px-4 text-center">
+        <span class="inline-block mr-2 bg-slate-900 text-white px-2 py-0.5 rounded text-[10px]">NEW</span>
+        Dapatkan diskon hingga 50% untuk produk organik segar hari ini! 🥬
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4 gap-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 flex-shrink-0">
+                    <div class="h-10 w-10 bg-amber-400 rounded-xl flex items-center justify-center text-slate-900 font-extrabold text-xl shadow-md shadow-amber-400/20">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-slate-800">Farmart</span>
+                        <span class="block text-[10px] text-slate-400 -mt-1 font-semibold tracking-wider uppercase">GROCERY</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg relative">
+                    <div class="w-full flex border-2 border-slate-100 focus-within:border-amber-400 rounded-full overflow-hidden transition-smooth bg-slate-50">
+                        <select class="bg-transparent text-xs text-slate-500 font-medium px-4 border-r border-slate-200 outline-none cursor-pointer">
+                            <option>Semua Kategori</option>
+                            <option>Buah & Sayur</option>
+                            <option>Roti & Kue</option>
+                            <option>Daging Segar</option>
+                        </select>
+                        <input type="text" id="search-input" placeholder="Cari buah segar, susu, daging..." class="w-full bg-transparent px-4 py-2 text-sm outline-none text-slate-800 placeholder-slate-400">
+                        <button id="search-btn" class="bg-amber-400 text-slate-900 hover:bg-amber-500 transition-colors px-6 text-sm font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Support & Contact -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <div class="h-10 w-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-500">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400 font-medium">Layanan Pelanggan 24/7</span>
+                        <a href="tel:88003326566" class="font-heading font-bold text-sm text-slate-800 hover:text-amber-500 transition-colors">8 800 332 65-66</a>
+                    </div>
+                </div>
+
+                <!-- User Actions & Cart -->
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-slate-600 hover:text-amber-500 transition-colors p-1" title="Akun Saya">
+                        <i class="fa-regular fa-user text-xl"></i>
+                    </a>
+                    <a href="#" class="text-slate-600 hover:text-amber-500 transition-colors p-1 relative" title="Wishlist">
+                        <i class="fa-regular fa-heart text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-amber-400 text-slate-900 font-bold text-[9px] h-4 w-4 flex items-center justify-center rounded-full border border-white">0</span>
+                    </a>
+                    <button id="cart-toggle" class="bg-amber-400 text-slate-900 hover:bg-amber-500 font-semibold px-4 py-2 rounded-xl flex items-center gap-2 transition-smooth shadow-sm relative" title="Keranjang Belanja">
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span class="hidden md:inline text-xs">Keranjang</span>
+                        <span id="cart-count" class="bg-slate-900 text-white font-bold text-[9px] h-5 w-5 flex items-center justify-center rounded-full border border-white absolute -top-2 -right-2 hidden">0</span>
+                    </button>
+                    <!-- Mobile Menu Hamburger -->
+                    <button id="mobile-menu-toggle" class="md:hidden text-slate-600 hover:text-amber-500 p-1">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar (Desktop) -->
+        <nav class="hidden md:block border-t border-slate-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between">
+                    <!-- Shop by Category Toggle -->
+                    <div class="relative group py-3">
+                        <button class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl flex items-center gap-2 transition-smooth uppercase tracking-wider">
+                            <i class="fa-solid fa-bars-staggered"></i> Belanja Kategori
+                        </button>
+                        <!-- Category Dropdown on Hover -->
+                        <div class="absolute top-full left-0 bg-white border border-slate-100 rounded-xl shadow-xl w-60 py-2 hidden group-hover:block z-40 transition-smooth">
+                            <a href="#fruits-vegetables" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-carrot text-orange-400"></i> Buah & Sayur</a>
+                            <a href="#breads-sweets" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-cookie text-amber-500"></i> Roti & Kue</a>
+                            <a href="#frozen-seafoods" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-fish text-blue-400"></i> Makanan Beku</a>
+                            <a href="#raw-meats" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-drumstick-bite text-rose-400"></i> Daging Segar</a>
+                            <a href="#wines-alcohol" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-wine-glass text-purple-400"></i> Minuman Beralkohol</a>
+                            <a href="#coffees-teas" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-mug-hot text-amber-600"></i> Kopi & Teh</a>
+                            <a href="#milks-dairies" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-cheese text-yellow-400"></i> Susu & Olahan</a>
+                            <a href="#pet-foods" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-slate-900"><i class="fa-solid fa-paw text-slate-400"></i> Makanan Hewan</a>
+                        </div>
+                    </div>
+
+                    <!-- Nav Links -->
+                    <div class="flex items-center gap-8 text-xs font-semibold text-slate-600">
+                        <a href="#" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4 text-rose-500 font-bold"><i class="fa-solid fa-fire"></i> Penawaran Hari Ini</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Harga Spesial</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Segar</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Beku</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Demos</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Toko</a>
+                        <a href="#" class="hover:text-amber-500 transition-colors py-4">Blog</a>
+                    </div>
+
+                    <!-- Recently Viewed -->
+                    <a href="#" class="text-xs font-semibold text-slate-600 hover:text-amber-500 transition-colors flex items-center gap-1.5 py-4">
+                        <i class="fa-regular fa-eye"></i> Baru Dilihat
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white p-4">
+            <div class="mb-4">
+                <div class="flex border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                    <input type="text" placeholder="Cari buah segar..." class="w-full bg-transparent px-3 py-2 text-sm outline-none text-slate-800">
+                    <button class="bg-amber-400 text-slate-900 px-4 text-sm"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+            <div class="flex flex-col gap-3 font-semibold text-slate-700 text-sm">
+                <a href="#" class="hover:text-amber-500 py-1 border-b border-slate-50 text-rose-500"><i class="fa-solid fa-fire mr-2"></i>Penawaran Hari Ini</a>
+                <a href="#" class="hover:text-amber-500 py-1 border-b border-slate-50">Harga Spesial</a>
+                <a href="#" class="hover:text-amber-500 py-1 border-b border-slate-50">Segar</a>
+                <a href="#" class="hover:text-amber-500 py-1 border-b border-slate-50">Beku</a>
+                <a href="#" class="hover:text-amber-500 py-1 border-b border-slate-50">Toko</a>
+                <a href="#" class="hover:text-amber-500 py-1">Blog</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6 space-y-12">
+
+        <!-- HERO BANNER SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Large Banner -->
+            <div class="lg:col-span-2 rounded-3xl overflow-hidden relative min-h-[320px] sm:min-h-[400px] flex items-center p-8 sm:p-12 bg-[#f0f9ff] border border-blue-50/55 group">
+                <div class="absolute inset-0 bg-cover bg-right sm:bg-center opacity-85 z-0 group-hover:scale-105 transition-smooth duration-700" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=80');"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#f0f9ff]/90 via-[#f0f9ff]/70 to-transparent z-10"></div>
+                <div class="relative z-20 max-w-md">
+                    <span class="bg-sky-100 text-sky-700 text-xs font-extrabold tracking-widest uppercase px-3 py-1 rounded-full">Musim Panas Ceria</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-black text-slate-800 mt-4 leading-tight">Musim Panas dengan Susu Jus Segar 300ml</h1>
+                    <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">Nikmati nutrisi penuh vitamin dari aneka buah, susu jus segar pilihan, terbaik untuk kesegaran harian Anda.</p>
+                    <a href="#best-sellers" class="inline-flex items-center gap-2 mt-6 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-6 py-3 rounded-xl transition-smooth shadow-lg shadow-slate-900/10">
+                        Belanja Sekarang <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Small Banner -->
+            <div class="rounded-3xl overflow-hidden relative min-h-[200px] lg:min-h-full flex items-center p-8 bg-amber-50 border border-amber-100 group">
+                <div class="absolute inset-0 bg-cover bg-center opacity-70 z-0 group-hover:scale-105 transition-smooth duration-700" style="background-image: url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&auto=format&fit=crop&q=60');"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-amber-50/90 to-transparent z-10"></div>
+                <div class="relative z-20 max-w-xs">
+                    <span class="bg-rose-100 text-rose-700 text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full">DISKON 20%</span>
+                    <h2 class="font-heading text-2xl font-extrabold text-slate-800 mt-3">Benih Sintetis Organik Pilihan</h2>
+                    <p class="text-slate-600 text-xs mt-2">Biji-bijian alami berkualitas tinggi net 2.0 OZ.</p>
+                    <a href="#best-sellers" class="inline-flex items-center gap-1.5 mt-4 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-lg transition-smooth shadow-sm">
+                        Beli Sekarang <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BROWSE BY CATEGORY SECTION -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-800">Cari Berdasarkan Kategori</h2>
+                <div class="flex gap-2">
+                    <button class="h-8 w-8 bg-white border border-slate-100 hover:bg-slate-50 rounded-lg flex items-center justify-center text-slate-600 transition-colors"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button class="h-8 w-8 bg-white border border-slate-100 hover:bg-slate-50 rounded-lg flex items-center justify-center text-slate-600 transition-colors"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+                <!-- Fruits & Veggies -->
+                <div data-category="fruits-vegetables" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-3 text-orange-500 text-2xl"><i class="fa-solid fa-carrot"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Buah & Sayur</span>
+                </div>
+                <!-- Breads & Sweets -->
+                <div data-category="breads-sweets" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3 text-amber-500 text-2xl"><i class="fa-solid fa-cookie"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Roti & Kue</span>
+                </div>
+                <!-- Frozen Seafoods -->
+                <div data-category="frozen-seafoods" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-500 text-2xl"><i class="fa-solid fa-fish"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Makanan Beku</span>
+                </div>
+                <!-- Raw Meats -->
+                <div data-category="raw-meats" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-3 text-rose-500 text-2xl"><i class="fa-solid fa-drumstick-bite"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Daging Segar</span>
+                </div>
+                <!-- Wines & Alcohols -->
+                <div data-category="wines-alcohol" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-3 text-purple-500 text-2xl"><i class="fa-solid fa-wine-glass"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Minuman Alkohol</span>
+                </div>
+                <!-- Coffees & Teas -->
+                <div data-category="coffees-teas" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-3 text-emerald-600 text-2xl"><i class="fa-solid fa-mug-hot"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Kopi & Teh</span>
+                </div>
+                <!-- Milks & Dairies -->
+                <div data-category="milks-dairies" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-3 text-yellow-500 text-2xl"><i class="fa-solid fa-cheese"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Susu & Olahan</span>
+                </div>
+                <!-- Pet Foods -->
+                <div data-category="pet-foods" class="category-card border border-slate-100 bg-white rounded-2xl p-4 text-center cursor-pointer">
+                    <div class="h-16 w-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400 text-2xl"><i class="fa-solid fa-paw"></i></div>
+                    <span class="block text-xs font-bold text-slate-700 leading-tight">Makanan Hewan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED BRANDS SECTION -->
+        <section class="border-y border-slate-100 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Brand Unggulan</span>
+                <a href="#" class="text-xs font-bold text-amber-500 hover:underline">Lihat Semua Kategori</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Brand 1 -->
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-smooth">
+                    <div class="h-12 w-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 font-extrabold"><i class="fa-solid fa-cookie-bite text-xl"></i></div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-bold uppercase">FOODPOUCH</span>
+                        <span class="block text-xs font-semibold text-slate-800">Camilan Rilis Baru</span>
+                    </div>
+                </div>
+                <!-- Brand 2 -->
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-smooth">
+                    <div class="h-12 w-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600 font-extrabold"><i class="fa-solid fa-leaf text-xl"></i></div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-bold uppercase">ITEA JSC</span>
+                        <span class="block text-xs font-semibold text-slate-800">Teh Organik 100%</span>
+                    </div>
+                </div>
+                <!-- Brand 3 -->
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-smooth">
+                    <div class="h-12 w-12 rounded-xl bg-sky-100 flex items-center justify-center text-sky-600 font-extrabold"><i class="fa-solid fa-bottle-water text-xl"></i></div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-bold uppercase">SODA BRAND</span>
+                        <span class="block text-xs font-semibold text-slate-800">Soda Kaleng Diskon 30%</span>
+                    </div>
+                </div>
+                <!-- Brand 4 -->
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 hover:shadow-md transition-smooth">
+                    <div class="h-12 w-12 rounded-xl bg-yellow-100 flex items-center justify-center text-yellow-600 font-extrabold"><i class="fa-solid fa-drumstick-bite text-xl"></i></div>
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-bold uppercase">FARMART</span>
+                        <span class="block text-xs font-semibold text-slate-800">Sosis Daging Segar Beli 2 Get 1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP SAVER TODAY SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Products Grid Column -->
+            <div class="lg:col-span-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-800">Hot Deals Hari Ini</h2>
+                    <!-- Timer Countdown -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-rose-500 uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-hourglass-half"></i> Berakhir dalam:</span>
+                        <div id="countdown" class="flex items-center gap-1.5 text-xs">
+                            <!-- Countdown loaded via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="top-saver-container" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+            </div>
+
+            <!-- Newsletter Signup Card -->
+            <div class="bg-amber-400 rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[380px] shadow-lg shadow-amber-400/10">
+                <div class="absolute inset-0 bg-cover bg-center opacity-10 z-0" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=60');"></div>
+                <div class="relative z-10">
+                    <span class="bg-slate-900 text-white text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full">Kupon Pendaftaran</span>
+                    <h2 class="font-heading text-3xl font-black text-slate-900 mt-4 leading-tight">HEMAT 15%</h2>
+                    <p class="text-slate-800 text-xs mt-2 font-medium">Bagi pendaftar baru pertama kali. Daftar buletin informasi kami sekarang!</p>
+                </div>
+                
+                <form class="relative z-10 space-y-3 mt-6">
+                    <input type="email" placeholder="Alamat Email Anda" class="w-full bg-white/95 px-4 py-3 rounded-xl text-xs outline-none placeholder-slate-400 text-slate-800 font-semibold shadow-sm focus:bg-white transition-colors">
+                    <input type="password" placeholder="Password Baru" class="w-full bg-white/95 px-4 py-3 rounded-xl text-xs outline-none placeholder-slate-400 text-slate-800 font-semibold shadow-sm focus:bg-white transition-colors">
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3.5 rounded-xl transition-smooth shadow-lg shadow-slate-900/10 uppercase tracking-wider">
+                        Daftar & Klaim
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- DYNAMIC PRODUCTS SECTION (BEST SELLER / JUST LANDING tabs) -->
+        <section id="best-sellers" class="space-y-6">
+            <!-- Section Header & Filter Tabs -->
+            <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex gap-6 font-heading">
+                    <button data-tab="best-seller" class="tab-btn active text-lg sm:text-xl font-bold pb-2 transition-smooth">Best Seller</button>
+                    <button data-tab="just-landing" class="tab-btn text-slate-400 text-lg sm:text-xl font-bold pb-2 transition-smooth hover:text-slate-600">Just Landing</button>
+                </div>
+                <!-- Categories Sub-filter -->
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button data-category="all" class="category-filter-btn active bg-amber-500 text-white font-bold px-3 py-1.5 rounded-full transition-smooth">Semua</button>
+                    <button data-category="fruits-vegetables" class="category-filter-btn border border-slate-200 text-slate-600 hover:border-amber-400 font-bold px-3 py-1.5 rounded-full transition-smooth">Buah & Sayur</button>
+                    <button data-category="breads-sweets" class="category-filter-btn border border-slate-200 text-slate-600 hover:border-amber-400 font-bold px-3 py-1.5 rounded-full transition-smooth">Roti & Roti</button>
+                    <button data-category="frozen-seafoods" class="category-filter-btn border border-slate-200 text-slate-600 hover:border-amber-400 font-bold px-3 py-1.5 rounded-full transition-smooth">Beku</button>
+                    <button data-category="raw-meats" class="category-filter-btn border border-slate-200 text-slate-600 hover:border-amber-400 font-bold px-3 py-1.5 rounded-full transition-smooth">Daging</button>
+                </div>
+            </div>
+
+            <!-- Tab Products Grid -->
+            <div id="tab-products-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Loaded dynamically via app.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-white border-t border-slate-100 py-12 mt-12 text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                <!-- Brand Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="h-8 w-8 bg-amber-400 rounded-lg flex items-center justify-center text-slate-900 font-extrabold text-base shadow-sm">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-base tracking-tight text-slate-800">Farmart</span>
+                    </div>
+                    <p class="leading-relaxed max-w-sm text-slate-400">Farmart adalah platform e-commerce sayur segar dan produk organik unggulan terdekat Anda. Melayani dengan sepenuh hati demi kesehatan keluarga Anda.</p>
+                    <div class="flex items-center gap-4 text-lg text-slate-400">
+                        <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Categories -->
+                <div class="space-y-3">
+                    <h4 class="font-heading text-slate-800 font-bold text-sm">Kategori Utama</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Buah & Sayur</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Roti & Kue</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Makanan Beku</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Bahan Masak Segar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Quick Links -->
+                <div class="space-y-3">
+                    <h4 class="font-heading text-slate-800 font-bold text-sm">Informasi</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Hubungi Layanan</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Metode Pengiriman</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition-colors">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Customer Support -->
+                <div class="space-y-3">
+                    <h4 class="font-heading text-slate-800 font-bold text-sm">Kontak Kami</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5 text-amber-500"></i> Jl. Rawasari Raya No.12, Jakarta</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-amber-500"></i> (021) 8877-6655</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-amber-500"></i> support@farmart.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="border-t border-slate-100 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400">
+                <p>&copy; 2026 Farmart Grocery. All rights reserved. Created with ❤️ by Team.</p>
+                <div class="flex items-center gap-3 text-xl">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-solid fa-money-bill-1-wave"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT CART MODAL / DRAWER -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-end hidden">
+        <!-- Inner drawer body -->
+        <div class="w-full max-w-md bg-white h-full flex flex-col justify-between shadow-2xl animate-fade-in">
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2 text-slate-800">
+                    <i class="fa-solid fa-basket-shopping text-xl text-amber-500"></i>
+                    <h3 class="font-heading font-bold text-base">Keranjang Belanja</h3>
+                </div>
+                <button id="close-cart" class="text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-150 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Items List -->
+            <div id="cart-items" class="flex-grow p-6 overflow-y-auto space-y-4">
+                <!-- Cart items loaded via JavaScript -->
+            </div>
+
+            <!-- Footer Details & Checkout Button -->
+            <div class="p-6 border-t border-slate-100 space-y-4 bg-slate-50">
+                <div class="flex items-center justify-between font-semibold">
+                    <span class="text-sm text-slate-500">Subtotal Belanja:</span>
+                    <span id="cart-subtotal" class="font-heading text-lg text-amber-500 font-extrabold">$0.00</span>
+                </div>
+                <button id="checkout-cart-btn" onclick="checkoutCart()" class="w-full bg-[#25d366] hover:bg-[#20ba5a] text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 transition-all duration-300" disabled>
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Checkout via WhatsApp
+                </button>
+                <p class="text-[10px] text-center text-slate-400">Semua produk akan dirangkum dan dikirimkan langsung ke Customer Service kami di WhatsApp.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP CUSTOMER SERVICE BUTTON -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Farmart%2C%20saya%20butuh%20bantuan%20mengenai%20produk%20di%20website." target="_blank" class="floating-cs bg-[#25d366] hover:bg-[#20ba5a] text-white h-14 w-14 rounded-full flex items-center justify-center shadow-xl hover:shadow-emerald-500/20 cursor-pointer transition-all duration-300" title="Hubungi CS Kami">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Main JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>
